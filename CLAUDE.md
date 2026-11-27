@@ -64,6 +64,9 @@ The scripts read from `~/.claude/guidelines/` to generate `.cursor/rules/*.mdc` 
 
 This repository is standalone and **does not require Claude Code or `~/.claude/` to be installed**. The installer uses `~/.claude/guidelines/` as a source of rules if available (see `--no-global` flag in `install.sh` to skip when absent). Dev-workflow rules below have local copies in `templates/`. The `~/.claude/` paths are optional fallbacks when Claude Code is on the same machine.
 
+**Doctrine is the exception.** Blocks delimited by `<!-- <block>: begin -->` … `<!-- <block>: end -->` are authored in `dot-claude` and propagated here by `dot-claude/bin/doctrine.sh`. Edit them there, not here — a local edit is overwritten on the next sync. Everything else in this repo is authored locally, and nothing about this affects **runtime**: the installed artifacts still require no `~/.claude/` present.
+
+
 - Follow `templates/` conventions (e.g., `testing.mdc`, `python.mdc`) when authoring or modifying `.mdc` templates; optional fallback: `~/.claude/guidelines/` if installed.
 - For commit messages: use conventional commits (the dot-cursor installer copies `~/.claude/guidelines/conventional-commits.md` if present; otherwise follow standard conventional-commits format locally).
 - For any changes to `bin/` or `install.sh`: follow standard shell-script hygiene (`set -euo pipefail`, `SCRIPT_DIR` detection, cleanup traps); optional fallback: `~/.claude/guidelines/shell-scripts.md` if installed.
